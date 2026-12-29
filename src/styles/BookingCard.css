@@ -1,0 +1,147 @@
+
+.booking-card {
+  background: #ffffff;
+  border: 1px solid #eee9f4;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.booking-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(80, 50, 110, 0.10);
+}
+
+.booking-image {
+  height: 180px;
+  position: relative;
+  overflow: hidden;
+}
+
+.booking-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.booking-status {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #ffffff;
+}
+
+.booking-image .booking-status {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+}
+
+.booking-status.upcoming {
+  color: #8650d8;
+  background: #f0e6ff;
+}
+
+.booking-status.completed {
+  color: #248b59;
+  background: #e3f8ec;
+}
+
+.booking-status.cancelled {
+  color: #d64e68;
+  background: #ffe6eb;
+}
+
+.booking-content {
+  padding: 18px;
+}
+
+.booking-category {
+  display: inline-block;
+  color: #9862d5;
+  background: #f4edff;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.booking-content h3 {
+  color: #292333;
+  font-size: 18px;
+  margin: 12px 0;
+}
+
+.booking-info {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.booking-info p {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #81798c;
+  font-size: 12px;
+  margin: 0;
+}
+
+.booking-info svg {
+  color: #9c70d2;
+  flex-shrink: 0;
+}
+
+.booking-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #eeeaf3;
+  padding-top: 15px;
+  margin-top: 18px;
+}
+
+.booking-footer span {
+  color: #a19aaa;
+  font-size: 10px;
+}
+
+.booking-footer h4 {
+  color: #342c40;
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+
+.booking-price {
+  text-align: right;
+}
+
+.view-booking-btn {
+  width: 100%;
+  margin-top: 17px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #8851ce;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.view-booking-btn:hover {
+  background: #6934ad;
+}
+
+@media (max-width: 500px) {
+  .booking-image {
+    height: 160px;
+  }
+}

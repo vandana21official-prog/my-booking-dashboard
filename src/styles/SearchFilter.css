@@ -1,0 +1,48 @@
+.search-filter-heading,
+.search-filter-controls,
+.filter-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-filter-heading {
+  justify-content: space-between;
+  color: #766c82;
+  font-size: 13px;
+}
+
+.search-filter-heading h2 {
+  color: #282331;
+  margin: 0 0 6px;
+  font-size: 21px;
+}
+
+.search-filter-heading p {
+  margin: 0;
+}
+
+.search-filter-controls {
+  margin: 18px 0 20px;
+}
+
+.search-filter-input {
+  flex: 1 1 200px;
+}
+
+.status-select,
+.date-filter {
+  flex: 0 1 180px;
+}
+
+@media (max-width: 900px) {
+  .search-filter-input {
+    flex-basis: 100%;
+  }
+
+  .status-select,
+  .date-filter {
+    flex: 1 1 160px;
+  }
+}
