@@ -31,18 +31,38 @@
   flex: 1 1 200px;
 }
 
-.status-select,
-.date-filter {
-  flex: 0 1 180px;
+.status-select {
+  min-width: 0;
+  flex: 0 1 160px;
 }
 
-@media (max-width: 900px) {
+.date-filter {
+  flex: 0 1 200px;
+}
+
+.date-filter button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  min-width: 24px;
+  min-height: 32px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 1030px) {
   .search-filter-input {
     flex-basis: 100%;
   }
 
-  .status-select,
+  .status-select {
+    flex: 1 1 140px;
+  }
+
   .date-filter {
-    flex: 1 1 160px;
+    flex-grow: 1;
   }
 }

@@ -37,6 +37,13 @@
   color: #81798c;
 }
 
+button.menu-item {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+}
+
 .menu-item.active,
 .menu-item:hover {
   background: #f4edff;
@@ -58,6 +65,10 @@
 
   .sidebar-menu {
     display: flex;
+  }
+
+  button.menu-item {
+    width: auto;
   }
 
   .menu-heading {

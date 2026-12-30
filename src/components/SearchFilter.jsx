@@ -1,13 +1,25 @@
-import { Search, SlidersHorizontal, CalendarDays } from "lucide-react";
+import { useRef } from "react";
+import { Search, SlidersHorizontal, CalendarDays, X } from "lucide-react";
 import "../styles/SearchFilter.css";
 
-function SearchFilter({ search, setSearch, status, setStatus, date, setDate }) {
+function SearchFilter({ exploring, filters, categories, onChange }) {
+  const dateInput = useRef(null);
+  const statuses = exploring
+    ? ["Available", "Fully Booked", "Closed"]
+    : ["Upcoming", "Completed", "Cancelled"];
+
+  function openCalendar() {
+    const input = dateInput.current;
+    if (input.showPicker) input.showPicker();
+    else input.focus();
+  }
+
   return (
     <section className="search-filter-section">
       <div className="search-filter-heading">
         <div>
-          <h2>Your Events</h2>
-          <p>Find and manage all your bookings</p>
+          <h2>{exploring ? "Explore Events" : "Your Events"}</h2>
+          <p>{exploring ? "One event a day for the next five days" : "Find and manage all your bookings"}</p>
         </div>
         <span className="filter-title">
           <SlidersHorizontal size={17} />
@@ -21,30 +33,54 @@ function SearchFilter({ search, setSearch, status, setStatus, date, setDate }) {
             type="search"
             aria-label="Search by event name"
             placeholder="Search event name..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            value={filters.search}
+            onChange={(e) => onChange("search", e.target.value)}
           />
         </label>
         <select
           className="status-select"
-          aria-label="Booking status"
-          value={status}
-          onChange={(e) => setStatus(e.target.value)}
+          aria-label="Event category"
+          value={filters.category}
+          onChange={(e) => onChange("category", e.target.value)}
         >
-          <option value="All">All bookings</option>
-          <option value="Upcoming">Upcoming</option>
-          <option value="Completed">Completed</option>
-          <option value="Cancelled">Cancelled</option>
+          <option value="">All Categories</option>
+          {categories.map((category) => (
+            <option key={category} value={category}>{category}</option>
+          ))}
         </select>
-        <label className="date-filter">
-          <CalendarDays size={18} />
+        <select
+          className="status-select"
+          aria-label={exploring ? "Event availability" : "Booking status"}
+          value={filters.status}
+          onChange={(e) => onChange("status", e.target.value)}
+        >
+          <option value="All">{exploring ? "All events" : "All bookings"}</option>
+          {statuses.map((status) => (
+            <option key={status} value={status}>{status}</option>
+          ))}
+        </select>
+        <div className="date-filter">
+          <button type="button" aria-label="Open calendar" onClick={openCalendar}>
+            <CalendarDays size={18} />
+          </button>
           <input
+            ref={dateInput}
             type="date"
             aria-label="Event date"
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
+            value={filters.date}
+            onChange={(e) => onChange("date", e.target.value)}
           />
-        </label>
+          {filters.date && (
+            <button
+              type="button"
+              aria-label="Clear date"
+              title="Clear date"
+              onClick={() => onChange("date", "")}
+            >
+              <X size={16} />
+            </button>
+          )}
+        </div>
       </div>
     </section>
   );

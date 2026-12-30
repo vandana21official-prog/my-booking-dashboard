@@ -39,17 +39,20 @@
   right: 13px;
 }
 
-.booking-status.upcoming {
+.booking-status.upcoming,
+.booking-status.fully-booked {
   color: #8650d8;
   background: #f0e6ff;
 }
 
-.booking-status.completed {
+.booking-status.completed,
+.booking-status.available {
   color: #248b59;
   background: #e3f8ec;
 }
 
-.booking-status.cancelled {
+.booking-status.cancelled,
+.booking-status.closed {
   color: #d64e68;
   background: #ffe6eb;
 }
@@ -115,6 +118,7 @@
 }
 
 .booking-price {
+  margin-left: auto;
   text-align: right;
 }
 
@@ -136,7 +140,13 @@
   transition: background 0.3s;
 }
 
-.view-booking-btn:hover {
+.view-booking-btn:disabled {
+  background: #eee5fb;
+  color: #60566d;
+  cursor: not-allowed;
+}
+
+.view-booking-btn:enabled:hover {
   background: #6934ad;
 }
 

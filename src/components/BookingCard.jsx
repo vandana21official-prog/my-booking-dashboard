@@ -6,13 +6,14 @@ import {
     ArrowUpRight
 } from "lucide-react";
 import "../styles/BookingCard.css";
-function BookingCard({booking,onViewDetails}){
+function BookingCard({booking, onViewDetails, onBook}){
+    const statusClass = booking.status.toLowerCase().replaceAll(" ", "-");
     return(
         <div className="booking-card">
             <div className="booking-image">
                 <img src={booking.image}
                 alt={booking.eventName}/>
-                <span className={`booking-status ${booking.status.toLowerCase()}`}>{booking.status}</span>
+                <span className={`booking-status ${statusClass}`}>{booking.status}</span>
             </div>
             <div className="booking-content">
                 <span className="booking-category">
@@ -39,17 +40,24 @@ function BookingCard({booking,onViewDetails}){
                     </p>
                 </div>
                 <div className="booking-footer">
-                    <div>
-                        <span>Booking ID</span>
-                        <h4>{booking.bookingId}</h4>
-                    </div>
+                    {!onBook && (
+                        <div>
+                            <span>Booking ID</span>
+                            <h4>{booking.bookingId}</h4>
+                        </div>
+                    )}
                     <div className="booking-price">
                         <span>Total amount</span>
                         <h4>₹{booking.amount.toLocaleString("en-IN")}</h4>
                     </div>
                 </div>
-                <button className="view-booking-btn" onClick={onViewDetails}>
-                    View Details
+                <button
+                    type="button"
+                    className="view-booking-btn"
+                    disabled={Boolean(onBook) && booking.status !== "Available"}
+                    onClick={onBook ? () => onBook(booking) : onViewDetails}
+                >
+                    {onBook ? "Book Now" : "View Details"}
                     <ArrowUpRight size={17}/>
                 </button>
             </div>

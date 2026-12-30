@@ -10,7 +10,7 @@ import {
 
 } from "lucide-react";
 import "../styles/Sidebar.css";
-function Sidebar(){
+function Sidebar({ exploring, onViewChange }){
     return(
         <aside className="sidebar">
             <div className="sidebar-logo">
@@ -19,18 +19,28 @@ function Sidebar(){
             </div>
             <p className ="menu-heading">MENU</p>
             <nav className="sidebar-menu">
-                <a href="#" className="menu-item">
+                <a href="#" className="menu-item" onClick={() => onViewChange(false)}>
                     <LayoutDashboard size={20}/>
                     <span>Dashboard</span>
                 </a>
-                <a href="#" className="menu-item active">
+                <button
+                    type="button"
+                    className={exploring ? "menu-item" : "menu-item active"}
+                    aria-pressed={!exploring}
+                    onClick={() => onViewChange(false)}
+                >
                     <Ticket size={20}/>
                     <span>My Events</span>
-                </a>
-                <a href="#" className="menu-item">
+                </button>
+                <button
+                    type="button"
+                    className={exploring ? "menu-item active" : "menu-item"}
+                    aria-pressed={exploring}
+                    onClick={() => onViewChange(true)}
+                >
                     <Compass size={20}/>
                     <span>Explore Events</span>
-                </a>
+                </button>
                 <a href="#" className="menu-item">
                     <Heart size={20}/>
                     <span>Wishlist</span>
